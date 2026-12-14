@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 US Federal Tax &amp; 1099 Freelance Refund Estimator | Free Tax Calculator</title>
+  <meta name="description" content="Free 2027 US federal tax calculator for W-2 employees and 1099 freelancers. Estimate your tax refund, self-employment tax, FICA, and effective tax rate instantly with real-time calculations." />
+  <meta name="keywords" content="2027 tax calculator, 1099 tax estimator, freelance tax, self-employment tax, federal tax refund, W-2 tax calculator, IRS 2027 brackets" />
+  <meta property="og:title" content="2027 US Federal Tax &amp; 1099 Freelance Refund Estimator" />
+  <meta property="og:description" content="Estimate your 2027 federal tax refund or amount owed. Supports W-2 employees and 1099 freelancers with real-time calculations based on 2027 IRS tax brackets." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 US Federal Tax &amp; 1099 Freelance Refund Estimator" />
+  <meta name="twitter:description" content="Free 2027 tax calculator for W-2 and 1099 income. Real-time refund estimates." />
+  <link rel="canonical" href="/" />
+  <link rel="preconnect" href="https://fonts.googleapis.cn" />
+  <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+  <link href="https://fonts.googleapis.cn/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            slate: { 50: '#F8FAFC', 100: '#F1F5F9', 200: '#E2E8F0', 300: '#CBD5E1', 400: '#94A3B8', 500: '#64748B', 600: '#475569', 700: '#334155', 800: '#1E293B', 900: '#0F172A' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; line-height: 1.6; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tracking-tight { letter-spacing: -0.025em; }
+
+    /* Toggle Switch */
+    .toggle-track { width: 52px; height: 28px; border-radius: 9999px; background: #CBD5E1; position: relative; cursor: pointer; transition: background 0.25s ease; }
+    .toggle-track.active { background: #2563EB; }
+    .toggle-knob { width: 22px; height: 22px; border-radius: 9999px; background: #fff; position: absolute; top: 3px; left: 3px; transition: transform 0.25s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .toggle-track.active .toggle-knob { transform: translateX(24px); }
+
+    /* Range Slider */
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px; background: #E2E8F0; outline: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #2563EB; cursor: pointer; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+    input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #2563EB; cursor: pointer; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+
+    /* Segmented Buttons */
+    .seg-btn { transition: all 0.2s ease; }
+    .seg-btn.active { background: #0F172A; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
+    /* FAQ Accordion */
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; }
+    .faq-answer.open { max-height: 500px; }
+    .faq-chevron { transition: transform 0.3s ease; }
+    .faq-chevron.rotated { transform: rotate(180deg); }
+
+    /* Card base */
+    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04); }
+
+    /* Number input */
+    .num-input { font-variant-numeric: tabular-nums; }
+    .num-input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+
+    /* Ad placeholder */
+    .ad-placeholder { background: #F1F5F9; border: 1px dashed #CBD5E1; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 0.8rem; }
+
+    /* Preset buttons */
+    .preset-btn { transition: all 0.15s ease; }
+    .preset-btn:hover { background: #EFF6FF; border-color: #2563EB; color: #2563EB; }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Print styles */
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Ad Placeholder Top -->
+  <div class="max-w-6xl mx-auto px-4 pt-4 no-print">
+    <div class="ad-placeholder h-[90px] md:h-[90px] w-full">Advertisement Space (728x90 / Responsive)</div>
+  </div>
+
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto px-4 pt-6 pb-4 md:pt-10 md:pb-6">
+    <div class="text-center">
+      <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Updated for Tax Year 2027
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold tracking-tight text-slate-900 mb-2">2027 US Federal Tax &amp; 1099 Freelance Refund Estimator</h1>
+      <p class="text-slate-500 text-sm md:text-base max-w-2xl mx-auto">Estimate your federal income tax, self-employment tax, and potential refund in real time. Built on the latest 2027 IRS tax brackets and SSA wage bases.</p>
+    </div>
+  </header>
+
+  <!-- Main Calculator -->
+  <main class="max-w-6xl mx-auto px-4 pb-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- LEFT: Input Panel -->
+      <div class="card p-5 md:p-8 space-y-6">
+        <h2 class="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          Your Information
+        </h2>
+
+        <!-- Filing Status -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Filing Status</label>
+          <div class="flex flex-wrap gap-2" id="filingStatusGroup">
+            <button type="button" class="seg-btn active px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 bg-white text-slate-700" data-status="single">Single</button>
+            <button type="button" class="seg-btn px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 bg-white text-slate-700" data-status="mfj">Married Filing Jointly</button>
+            <button type="button" class="seg-btn px-4 py-2 rounded-lg text-sm font-medium border border-slate-200 bg-white text-slate-700" data-status="hoh">Head of Household</button>
+          </div>
+        </div>
+
+        <!-- Income Type Toggle -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Income Type</label>
+          <div class="flex items-center gap-3">
+            <span id="labelW2" class="text-sm font-semibold text-blue-600">W-2 Employee</span>
+            <div id="incomeToggle" class="toggle-track" role="switch" aria-checked="false" tabindex="0">
+              <div class="toggle-knob"></div>
+            </div>
+            <span id="label1099" class="text-sm text-slate-400">1099 Freelancer</span>
+          </div>
+        </div>
+
+        <!-- Gross Annual Income -->
+        <div>
+          <label for="grossIncome" class="block text-sm font-semibold text-slate-700 mb-2">Gross Annual Income</label>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-slate-400 font-medium">$</span>
+            <input type="text" id="grossIncome" class="num-input w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-900" value="85,000" inputmode="numeric" />
+          </div>
+          <input type="range" id="grossIncomeSlider" min="0" max="1000000" step="1000" value="85000" class="w-full" />
+          <div class="flex justify-between text-xs text-slate-400 mt-1">
+            <span>$0</span><span>$1,000,000</span>
+          </div>
+        </div>
+
+        <!-- Business Expenses (1099 only) -->
+        <div id="businessExpensesSection" class="hidden">
+          <label for="businessExpenses" class="block text-sm font-semibold text-slate-700 mb-2">Business Expenses / Deductions</label>
+          <div class="flex items-center gap-3">
+            <span class="text-slate-400 font-medium">$</span>
+            <input type="text" id="businessExpenses" class="num-input w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-900" value="5,000" inputmode="numeric" />
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Deductible business expenses that reduce your net self-employment income.</p>
+        </div>
+
+        <!-- Tax Already Paid -->
+        <div>
+          <label for="taxPaid" class="block text-sm font-semibold text-slate-700 mb-2">
+            <span id="taxPaidLabel">Federal Tax Already Withheld</span>
+          </label>
+          <div class="flex items-center gap-3">
+            <span class="text-slate-400 font-medium">$</span>
+            <input type="text" id="taxPaid" class="num-input w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm font-semibold text-slate-900" value="10,000" inputmode="numeric" />
+          </div>
+          <p class="text-xs text-slate-400 mt-1" id="taxPaidHint">From your W-2 Box 2, or quarterly estimated payments.</p>
+        </div>
+
+        <!-- Preset Buttons -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">Quick Presets</label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-600" data-gross="45000" data-expenses="0" data-tax="5000" data-type="w2">Entry Level ($45k)</button>
+            <button type="button" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-600" data-gross="135000" data-expenses="0" data-tax="22000" data-type="w2">Tech Worker ($135k)</button>
+            <button type="button" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-600" data-gross="60000" data-expenses="8000" data-tax="6000" data-type="1099">1099 Side Hustle ($60k)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Results Dashboard -->
+      <div class="space-y-6">
+
+        <!-- Hero Callout Banner -->
+        <div id="heroBanner" class="card p-5 md:p-8 text-center">
+          <p class="text-sm font-medium text-slate-500 mb-1" id="heroLabel">Estimated Tax Refund</p>
+          <p class="text-4xl md:text-5xl font-bold tabular-nums tracking-tight" id="heroAmount">$0</p>
+          <p class="text-xs text-slate-400 mt-2" id="heroSubtext">Based on your inputs, you may receive a refund.</p>
+        </div>
+
+        <!-- Key Metrics Grid -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="card p-4 md:p-5">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide mb-1">Net Take-Home</p>
+            <p class="text-xl md:text-2xl font-bold tabular-nums text-slate-900" id="netTakeHome">$0</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="netMonthly">$0/mo</p>
+          </div>
+          <div class="card p-4 md:p-5">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide mb-1">Effective Tax Rate</p>
+            <p class="text-xl md:text-2xl font-bold tabular-nums text-slate-900" id="effectiveRate">0%</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="marginalBracket">Marginal: 0%</p>
+          </div>
+          <div class="card p-4 md:p-5">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide mb-1">Federal Income Tax</p>
+            <p class="text-xl md:text-2xl font-bold tabular-nums text-slate-900" id="federalTax">$0</p>
+          </div>
+          <div class="card p-4 md:p-5">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wide mb-1" id="ficaLabel">FICA Tax</p>
+            <p class="text-xl md:text-2xl font-bold tabular-nums text-slate-900" id="ficaTax">$0</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="ficaBreakdown"></p>
+          </div>
+        </div>
+
+        <!-- Donut Chart -->
+        <div class="card p-5 md:p-6">
+          <h3 class="text-sm font-semibold text-slate-700 mb-4">Tax Breakdown</h3>
+          <div class="flex items-center justify-center" style="height: 220px;">
+            <canvas id="donutChart"></canvas>
+          </div>
+          <div class="flex flex-wrap justify-center gap-4 mt-4 text-xs">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Net Take-Home</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> Federal Income Tax</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> <span id="chartFicaLabel">FICA Tax</span></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+          <button type="button" id="copyBtn" class="flex-1 px-4 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Copy Summary
+          </button>
+          <button type="button" id="resetBtn" class="px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors">Reset</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ad Placeholder Bottom -->
+  <div class="max-w-6xl mx-auto px-4 pb-8 no-print">
+    <div class="ad-placeholder h-[90px] md:h-[250px] w-full">Advertisement Space (728x90 / Responsive)</div>
+  </div>
+
+  <!-- SEO Content Section -->
+  <section class="max-w-4xl mx-auto px-4 pb-12">
+    <article class="card p-6 md:p-10 prose prose-slate max-w-none">
+
+      <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight mb-4">Understanding Your 2027 Federal Taxes</h2>
+
+      <h3 class="text-lg font-semibold text-slate-800 mt-6 mb-2">What Changed in the 2027 IRS Tax Brackets?</h3>
+      <p class="text-slate-600 text-sm leading-relaxed mb-4">The IRS adjusts tax brackets annually for inflation using the Chained Consumer Price Index (C-CPI-W). For tax year 2027, the standard deduction is projected at <strong>$16,600 for single filers</strong>, <strong>$33,200 for married couples filing jointly</strong>, and <strong>$24,925 for heads of household</strong>. These figures represent meaningful increases from 2024 levels, providing additional tax relief as costs rise.</p>
+      <p class="text-slate-600 text-sm leading-relaxed mb-4">The seven federal income tax rates remain unchanged at 10%, 12%, 22%, 24%, 32%, 35%, and 37%. However, the income thresholds for each bracket have shifted upward. For single filers, the 22% bracket now begins at $52,025 (up from $47,150 in 2024), and the top 37% rate kicks in above $661,375. Married couples see even wider bracket ranges, with the 22% bracket spanning from $104,050 to $218,250.</p>
+      <p class="text-slate-600 text-sm leading-relaxed mb-6">The Social Security wage base limit rises to <strong>$192,300</strong> for 2027, meaning wages above this threshold are no longer subject to the 12.4% OASDI tax (or 6.2% for employees). The Additional Medicare Tax threshold of $200,000 (single) and $250,000 (married) is not inflation-adjusted and remains fixed by statute.</p>
+
+      <h3 class="text-lg font-semibold text-slate-800 mt-6 mb-2">How 1099 Freelancers Calculate Self-Employment Tax in 2027</h3>
+      <p class="text-slate-600 text-sm leading-relaxed mb-4">If you earn income as an independent contractor or freelancer (reported on Form 1099-NEC or 1099-K), you owe self-employment (SE) tax covering both the employer and employee portions of Social Security and Medicare. Here is the step-by-step calculation for 2027:</p>
+      <ol class="text-slate-600 text-sm leading-relaxed list-decimal list-inside space-y-2 mb-4">
+        <li><strong>Calculate Net Profit:</strong> Subtract allowable business expenses from gross self-employment income.</li>
+        <li><strong>Determine SE Taxable Base:</strong> Multiply net profit by 92.35% (0.9235). This reflects the employer-equivalent deduction.</li>
+        <li><strong>Social Security (12.4%):</strong> Applied only to the first $192,300 of the SE taxable base.</li>
+        <li><strong>Medicare (2.9%):</strong> Applied to the entire SE taxable base with no cap.</li>
+        <li><strong>Additional Medicare (0.9%):</strong> Applied to SE taxable base exceeding $200,000 (single/HOH) or $250,000 (MFJ).</li>
+        <li><strong>Deduction:</strong> You can deduct 50% of your total SE tax from gross income, reducing your federal income tax burden.</li>
+      </ol>
+      <p class="text-slate-600 text-sm leading-relaxed mb-6">This means a freelancer earning $100,000 with $10,000 in expenses would owe roughly $12,500 in SE tax on top of their federal income tax. However, the 50% SE deduction ($6,250) lowers their taxable income, partially offsetting the burden. Always compare whether itemizing deductions exceeds the standard deduction for your filing status.</p>
+
+      <h3 class="text-lg font-semibold text-slate-800 mt-8 mb-3">Frequently Asked Questions</h3>
+
+      <div class="space-y-0 border border-slate-200 rounded-xl overflow-hidden" id="faqContainer">
+        <div class="faq-item border-b border-slate-200 last:border-b-0">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+            <span>Are the 2027 tax brackets final?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-5 text-sm text-slate-600 leading-relaxed">
+            <div class="pb-4">The IRS typically announces inflation-adjusted brackets in late fall of the preceding year (Rev. Proc.). The figures used in this calculator are based on projected 2027 amounts using current CPI data. Final numbers may differ slightly when officially published. Always consult IRS.gov for the authoritative figures once released.</div>
+          </div>
+        </div>
+        <div class="faq-item border-b border-slate-200 last:border-b-0">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+            <span>Does this calculator include state income tax?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-5 text-sm text-slate-600 leading-relaxed">
+            <div class="pb-4">No. This tool estimates only federal income tax, Social Security, and Medicare obligations. State and local income taxes vary widely and are not included. Residents of states like California, New York, or New Jersey should budget an additional 3-13% for state taxes on top of the federal amounts shown here.</div>
+          </div>
+        </div>
+        <div class="faq-item border-b border-slate-200 last:border-b-0">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+            <span>What deductions and credits am I missing?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-5 text-sm text-slate-600 leading-relaxed">
+            <div class="pb-4">This calculator uses the standard deduction only. It does not account for itemized deductions (mortgage interest, charitable contributions, state and local tax deduction up to $10,000), above-the-line adjustments (HSA contributions, student loan interest, IRA contributions), or tax credits (Child Tax Credit, Earned Income Tax Credit, education credits). These can significantly reduce your actual tax liability.</div>
+          </div>
+        </div>
+        <div class="faq-item border-b border-slate-200 last:border-b-0">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+            <span>How accurate is this estimator for 1099 freelancers?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-5 text-sm text-slate-600 leading-relaxed">
+            <div class="pb-4">This tool provides a solid baseline estimate using the standard self-employment tax formula (Schedule SE). It correctly handles the 92.35% adjustment, the Social Security wage base cap, Additional Medicare Tax, and the 50% SE deduction. However, freelancers with complex situations (multiple income sources, qualified business income deduction under Section 199A, retirement plan contributions, or health insurance premiums) should consult a CPA or enrolled agent for precise filing guidance.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Disclaimer Footer -->
+  <footer class="max-w-4xl mx-auto px-4 pb-12">
+    <div class="card p-5 md:p-6 bg-slate-50 border-slate-200">
+      <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Disclaimer</h4>
+      <p class="text-xs text-slate-400 leading-relaxed">This calculator is provided for educational and informational purposes only. It does not constitute tax, legal, or financial advice. The calculations are estimates based on projected 2027 IRS parameters and may not reflect your actual tax liability. Tax laws are complex and subject to change. Consult a qualified tax professional or CPA for advice specific to your situation. The creators of this tool assume no liability for decisions made based on its output.</p>
+    </div>
+    <p class="text-center text-xs text-slate-400 mt-6">&copy; 2027 Tax Estimator. All calculations based on projected IRS Revenue Procedures for Tax Year 2027.</p>
+  </footer>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // ── State ──
+    const state = {
+      filingStatus: 'single',
+      is1099: false,
+      grossIncome: 85000,
+      businessExpenses: 5000,
+      taxPaid: 10000
+    };
+
+    // ── 2027 Constants ──
+    const STANDARD_DEDUCTIONS = { single: 16600, mfj: 33200, hoh: 24925 };
+
+    const BRACKETS = {
+      single: [
+        { rate: 0.10, min: 0, max: 12800 },
+        { rate: 0.12, min: 12800, max: 52025 },
+        { rate: 0.22, min: 52025, max: 109125 },
+        { rate: 0.24, min: 109125, max: 208325 },
+        { rate: 0.32, min: 208325, max: 264550 },
+        { rate: 0.35, min: 264550, max: 661375 },
+        { rate: 0.37, min: 661375, max: Infinity }
+      ],
+      mfj: [
+        { rate: 0.10, min: 0, max: 25600 },
+        { rate: 0.12, min: 25600, max: 104050 },
+        { rate: 0.22, min: 104050, max: 218250 },
+        { rate: 0.24, min: 218250, max: 416650 },
+        { rate: 0.32, min: 416650, max: 529100 },
+        { rate: 0.35, min: 529100, max: 793650 },
+        { rate: 0.37, min: 793650, max: Infinity }
+      ],
+      hoh: [
+        { rate: 0.10, min: 0, max: 18250 },
+        { rate: 0.12, min: 18250, max: 69650 },
+        { rate: 0.22, min: 69650, max: 109125 },
+        { rate: 0.24, min: 109125, max: 208325 },
+        { rate: 0.32, min: 208325, max: 264550 },
+        { rate: 0.35, min: 264550, max: 661350 },
+        { rate: 0.37, min: 661350, max: Infinity }
+      ]
+    };
+
+    const SS_WAGE_BASE = 192300;
+    const ADDL_MEDICARE_THRESHOLD = { single: 200000, mfj: 250000, hoh: 200000 };
+
+    // ── DOM Elements ──
+    const $ = (id) => document.getElementById(id);
+    const grossInput = $('grossIncome');
+    const grossSlider = $('grossIncomeSlider');
+    const bizExpInput = $('businessExpenses');
+    const taxPaidInput = $('taxPaid');
+    const bizSection = $('businessExpensesSection');
+    const incomeToggle = $('incomeToggle');
+    const filingGroup = $('filingStatusGroup');
+
+    // ── Formatting Helpers ──
+    function formatCurrency(n) {
+      return '$' + Math.round(n).toLocaleString('en-US');
+    }
+    function parseCurrencyInput(val) {
+      return Math.max(0, parseInt(val.replace(/[^0-9]/g, ''), 10) || 0);
+    }
+    function formatInputValue(n) {
+      return n.toLocaleString('en-US');
+    }
+
+    // ── Tax Calculation ──
+    function calcFederalTax(taxableIncome, status) {
+      let tax = 0;
+      const brackets = BRACKETS[status];
+      let marginalRate = 0.10;
+      for (let i = 0; i < brackets.length; i++) {
+        const b = brackets[i];
+        if (taxableIncome > b.min) {
+          const taxable_in_bracket = Math.min(taxableIncome, b.max) - b.min;
+          tax += taxable_in_bracket * b.rate;
+          if (taxableIncome > b.min) marginalRate = b.rate;
+        }
+      }
+      return { tax: Math.max(0, tax), marginalRate };
+    }
+
+    function calcSETax(netProfit, status) {
+      if (netProfit <= 0) return { seTax: 0, seDeduction: 0, ssTax: 0, medicareTax: 0, addlMedicare: 0 };
+      const seBase = netProfit * 0.9235;
+      const ssTax = Math.min(seBase, SS_WAGE_BASE) * 0.124;
+      const medicareTax = seBase * 0.029;
+      const threshold = ADDL_MEDICARE_THRESHOLD[status];
+      const addlMedicare = seBase > threshold ? (seBase - threshold) * 0.009 : 0;
+      const seTax = ssTax + medicareTax + addlMedicare;
+      const seDeduction = seTax * 0.5;
+      return { seTax, seDeduction, ssTax, medicareTax, addlMedicare };
+    }
+
+    function calcFICA(gross, status) {
+      const ssTax = Math.min(gross, SS_WAGE_BASE) * 0.062;
+      const medicareTax = gross * 0.0145;
+      const threshold = ADDL_MEDICARE_THRESHOLD[status];
+      const addlMedicare = gross > threshold ? (gross - threshold) * 0.009 : 0;
+      return { ficaTax: ssTax + medicareTax + addlMedicare, ssTax, medicareTax, addlMedicare };
+    }
+
+    function calculate() {
+      const { filingStatus, is1099, grossIncome, businessExpenses, taxPaid } = state;
+      const stdDeduction = STANDARD_DEDUCTIONS[filingStatus];
+
+      let federalTax = 0, marginalRate = 0.10, payrollTax = 0, netTakeHome = 0;
+      let seDetails = null, ficaDetails = null;
+
+      if (is1099) {
+        const netProfit = Math.max(0, grossIncome - businessExpenses);
+        seDetails = calcSETax(netProfit, filingStatus);
+        const taxableIncome = Math.max(0, netProfit - seDetails.seDeduction - stdDeduction);
+        const fedResult = calcFederalTax(taxableIncome, filingStatus);
+        federalTax = fedResult.tax;
+        marginalRate = fedResult.marginalRate;
+        payrollTax = seDetails.seTax;
+        netTakeHome = netProfit - federalTax - seDetails.seTax;
+      } else {
+        ficaDetails = calcFICA(grossIncome, filingStatus);
+        const taxableIncome = Math.max(0, grossIncome - stdDeduction);
+        const fedResult = calcFederalTax(taxableIncome, filingStatus);
+        federalTax = fedResult.tax;
+        marginalRate = fedResult.marginalRate;
+        payrollTax = ficaDetails.ficaTax;
+        netTakeHome = grossIncome - federalTax - ficaDetails.ficaTax;
+      }
+
+      const refund = taxPaid - (federalTax + payrollTax);
+      const totalTax = federalTax + payrollTax;
+      const effectiveRate = grossIncome > 0 ? (totalTax / grossIncome) * 100 : 0;
+
+      return { federalTax, payrollTax, netTakeHome, refund, effectiveRate, marginalRate, seDetails, ficaDetails, totalTax };
+    }
+
+    // ── Chart ──
+    let donutChart = null;
+    function initChart() {
+      const ctx = $('donutChart').getContext('2d');
+      donutChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Net Take-Home', 'Federal Income Tax', 'FICA/SE Tax'],
+          datasets: [{
+            data: [70, 18, 12],
+            backgroundColor: ['#10B981', '#3B82F6', '#F59E0B'],
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ctx.label + ': ' + formatCurrency(ctx.parsed);
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateChart(net, fed, payroll) {
+      if (!donutChart) return;
+      donutChart.data.datasets[0].data = [Math.max(0, net), Math.max(0, fed), Math.max(0, payroll)];
+      donutChart.update('none');
+    }
+
+    // ── UI Update ──
+    function updateUI() {
+      const r = calculate();
+
+      // Hero Banner
+      const heroBanner = $('heroBanner');
+      const heroLabel = $('heroLabel');
+      const heroAmount = $('heroAmount');
+      const heroSubtext = $('heroSubtext');
+
+      if (r.refund >= 0) {
+        heroBanner.className = 'card p-5 md:p-8 text-center border-emerald-200 bg-emerald-50';
+        heroLabel.textContent = 'Estimated Tax Refund';
+        heroLabel.className = 'text-sm font-medium text-emerald-600 mb-1';
+        heroAmount.textContent = formatCurrency(r.refund);
+        heroAmount.className = 'text-4xl md:text-5xl font-bold tabular-nums tracking-tight text-emerald-700';
+        heroSubtext.textContent = 'Based on your inputs, you may receive a refund.';
+        heroSubtext.className = 'text-xs text-emerald-500 mt-2';
+      } else {
+        heroBanner.className = 'card p-5 md:p-8 text-center border-red-200 bg-red-50';
+        heroLabel.textContent = 'Estimated Tax Owed';
+        heroLabel.className = 'text-sm font-medium text-red-600 mb-1';
+        heroAmount.textContent = formatCurrency(Math.abs(r.refund));
+        heroAmount.className = 'text-4xl md:text-5xl font-bold tabular-nums tracking-tight text-red-700';
+        heroSubtext.textContent = 'Based on your inputs, you may owe additional tax.';
+        heroSubtext.className = 'text-xs text-red-500 mt-2';
+      }
+
+      // Metrics
+      $('netTakeHome').textContent = formatCurrency(r.netTakeHome);
+      $('netMonthly').textContent = formatCurrency(r.netTakeHome / 12) + '/mo';
+      $('effectiveRate').textContent = r.effectiveRate.toFixed(1) + '%';
+      $('marginalBracket').textContent = 'Marginal: ' + (r.marginalRate * 100).toFixed(0) + '%';
+      $('federalTax').textContent = formatCurrency(r.federalTax);
+      $('ficaTax').textContent = formatCurrency(r.payrollTax);
+
+      // FICA/SE label
+      if (state.is1099) {
+        $('ficaLabel').textContent = 'Self-Employment Tax';
+        $('chartFicaLabel').textContent = 'SE Tax';
+        $('ficaBreakdown').textContent = 'SS + Medicare + Addl.';
+      } else {
+        $('ficaLabel').textContent = 'FICA Tax';
+        $('chartFicaLabel').textContent = 'FICA Tax';
+        if (r.ficaDetails) {
+          $('ficaBreakdown').textContent = 'SS: ' + formatCurrency(r.ficaDetails.ssTax) + ' + Med: ' + formatCurrency(r.ficaDetails.medicareTax + r.ficaDetails.addlMedicare);
+        }
+      }
+
+      // Chart
+      updateChart(r.netTakeHome, r.federalTax, r.payrollTax);
+    }
+
+    // ── Event Handlers ──
+
+    // Filing Status
+    filingGroup.addEventListener('click', function(e) {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      filingGroup.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.filingStatus = btn.dataset.status;
+      updateUI();
+    });
+
+    // Income Type Toggle
+    function setIncomeType(is1099) {
+      state.is1099 = is1099;
+      incomeToggle.classList.toggle('active', is1099);
+      incomeToggle.setAttribute('aria-checked', is1099);
+      $('labelW2').className = is1099 ? 'text-sm text-slate-400' : 'text-sm font-semibold text-blue-600';
+      $('label1099').className = is1099 ? 'text-sm font-semibold text-blue-600' : 'text-sm text-slate-400';
+      bizSection.classList.toggle('hidden', !is1099);
+      $('taxPaidLabel').textContent = is1099 ? 'Estimated Tax Paid' : 'Federal Tax Already Withheld';
+      $('taxPaidHint').textContent = is1099 ? 'Total quarterly estimated payments made.' : 'From your W-2 Box 2, or quarterly estimated payments.';
+      updateUI();
+    }
+    incomeToggle.addEventListener('click', function() { setIncomeType(!state.is1099); });
+    incomeToggle.addEventListener('keydown', function(e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setIncomeType(!state.is1099); } });
+
+    // Gross Income Input
+    grossInput.addEventListener('input', function() {
+      const val = parseCurrencyInput(this.value);
+      state.grossIncome = val;
+      grossSlider.value = val;
+      updateUI();
+    });
+    grossInput.addEventListener('blur', function() {
+      this.value = formatInputValue(state.grossIncome);
+    });
+    grossSlider.addEventListener('input', function() {
+      const val = parseInt(this.value, 10);
+      state.grossIncome = val;
+      grossInput.value = formatInputValue(val);
+      updateUI();
+    });
+
+    // Business Expenses
+    bizExpInput.addEventListener('input', function() {
+      state.businessExpenses = parseCurrencyInput(this.value);
+      updateUI();
+    });
+    bizExpInput.addEventListener('blur', function() {
+      this.value = formatInputValue(state.businessExpenses);
+    });
+
+    // Tax Paid
+    taxPaidInput.addEventListener('input', function() {
+      state.taxPaid = parseCurrencyInput(this.value);
+      updateUI();
+    });
+    taxPaidInput.addEventListener('blur', function() {
+      this.value = formatInputValue(state.taxPaid);
+    });
+
+    // Preset Buttons
+    document.querySelectorAll('.preset-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const gross = parseInt(this.dataset.gross, 10);
+        const expenses = parseInt(this.dataset.expenses, 10);
+        const tax = parseInt(this.dataset.tax, 10);
+        const type = this.dataset.type;
+
+        state.grossIncome = gross;
+        state.businessExpenses = expenses;
+        state.taxPaid = tax;
+        setIncomeType(type === '1099');
+
+        grossInput.value = formatInputValue(gross);
+        grossSlider.value = gross;
+        bizExpInput.value = formatInputValue(expenses);
+        taxPaidInput.value = formatInputValue(tax);
+        updateUI();
+      });
+    });
+
+    // Copy Summary
+    $('copyBtn').addEventListener('click', function() {
+      const r = calculate();
+      const statusLabel = { single: 'Single', mfj: 'Married Filing Jointly', hoh: 'Head of Household' }[state.filingStatus];
+      const typeLabel = state.is1099 ? '1099 Freelancer' : 'W-2 Employee';
+      const refundLabel = r.refund >= 0 ? 'Estimated Refund' : 'Estimated Owed';
+
+      let summary = '=== 2027 US Federal Tax Estimator ===\n\n';
+      summary += 'Filing Status: ' + statusLabel + '\n';
+      summary += 'Income Type: ' + typeLabel + '\n';
+      summary += 'Gross Income: ' + formatCurrency(state.grossIncome) + '\n';
+      if (state.is1099) summary += 'Business Expenses: ' + formatCurrency(state.businessExpenses) + '\n';
+      summary += 'Tax Paid/Withheld: ' + formatCurrency(state.taxPaid) + '\n\n';
+      summary += '--- Results ---\n';
+      summary += 'Federal Income Tax: ' + formatCurrency(r.federalTax) + '\n';
+      summary += (state.is1099 ? 'Self-Employment Tax' : 'FICA Tax') + ': ' + formatCurrency(r.payrollTax) + '\n';
+      summary += 'Total Tax: ' + formatCurrency(r.totalTax) + '\n';
+      summary += 'Effective Rate: ' + r.effectiveRate.toFixed(1) + '%\n';
+      summary += 'Marginal Bracket: ' + (r.marginalRate * 100).toFixed(0) + '%\n';
+      summary += 'Net Take-Home: ' + formatCurrency(r.netTakeHome) + ' (' + formatCurrency(r.netTakeHome / 12) + '/mo)\n\n';
+      summary += refundLabel + ': ' + formatCurrency(Math.abs(r.refund)) + '\n';
+
+      navigator.clipboard.writeText(summary).then(function() {
+        const btn = $('copyBtn');
+        const original = btn.innerHTML;
+        btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Copied!';
+        btn.classList.add('bg-emerald-600');
+        btn.classList.remove('bg-slate-900');
+        setTimeout(function() { btn.innerHTML = original; btn.classList.remove('bg-emerald-600'); btn.classList.add('bg-slate-900'); }, 2000);
+      });
+    });
+
+    // Reset
+    $('resetBtn').addEventListener('click', function() {
+      state.filingStatus = 'single';
+      state.is1099 = false;
+      state.grossIncome = 85000;
+      state.businessExpenses = 5000;
+      state.taxPaid = 10000;
+
+      filingGroup.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
+      filingGroup.querySelector('[data-status="single"]').classList.add('active');
+      setIncomeType(false);
+      grossInput.value = formatInputValue(85000);
+      grossSlider.value = 85000;
+      bizExpInput.value = formatInputValue(5000);
+      taxPaidInput.value = formatInputValue(10000);
+      updateUI();
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const answer = this.nextElementSibling;
+        const chevron = this.querySelector('.faq-chevron');
+        const isOpen = answer.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-answer').forEach(function(a) { a.classList.remove('open'); });
+        document.querySelectorAll('.faq-chevron').forEach(function(c) { c.classList.remove('rotated'); });
+
+        if (!isOpen) {
+          answer.classList.add('open');
+          chevron.classList.add('rotated');
+        }
+      });
+    });
+
+    // ── Init ──
+    initChart();
+    updateUI();
+  })();
+  </script>
+</body>
+</html>
